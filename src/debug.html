@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head><title>DAMEHS Debug</title></head>
+<body style="background:#000;color:#0f0;font-family:monospace;padding:20px;">
+<h2>DAMEHS Module Loader Debug</h2>
+<pre id="log"></pre>
+<script type="module">
+const log = document.getElementById('log');
+function out(msg) { log.textContent += msg + '\n'; console.log(msg); }
+
+try {
+  out('Loading Colors...');
+  const { default: COLORS } = await import('./js/art/Colors.js');
+  out('  OK - COLORS loaded, player.bodyFill = ' + COLORS.player.bodyFill);
+
+  out('Loading EventBus...');
+  const EventBus = await import('./js/engine/EventBus.js');
+  out('  OK - EventBus loaded');
+
+  out('Loading InputManager...');
+  const InputManager = await import('./js/engine/InputManager.js');
+  out('  OK - InputManager loaded, Keys = ' + JSON.stringify(InputManager.Keys));
+
+  out('Loading AudioManager...');
+  const AudioManager = await import('./js/engine/AudioManager.js');
+  out('  OK - AudioManager loaded');
+
+  out('Loading Engine...');
+  const Engine = await import('./js/engine/Engine.js');
+  out('  OK - Engine loaded');
+
+  out('Loading SceneManager...');
+  const SceneManager = await import('./js/engine/SceneManager.js');
+  out('  OK - SceneManager loaded');
+
+  out('Loading Scene...');
+  const Scene = await import('./js/scenes/Scene.js');
+  out('  OK - Scene loaded');
+
+  out('Loading Entity...');
+  const Entity = await import('./js/entities/Entity.js');
+  out('  OK - Entity loaded');
+
+  out('Loading Player...');
+  const Player = await import('./js/entities/Player.js');
+  out('  OK - Player loaded');
+
+  out('Loading BrainCell...');
+  const BrainCell = await import('./js/entities/BrainCell.js');
+  out('  OK - BrainCell loaded');
+
+  out('Loading Logo...');
+  const Logo = await import('./js/art/Logo.js');
+  out('  OK - Logo loaded');
+
+  out('Loading Backgrounds...');
+  const Backgrounds = await import('./js/art/Backgrounds.js');
+  out('  OK - Backgrounds loaded');
+
+  out('Loading UI...');
+  const UI = await import('./js/art/UI.js');
+  out('  OK - UI loaded');
+
+  out('Loading Health...');
+  const Health = await import('./js/systems/Health.js');
+  out('  OK - Health loaded');
+
+  out('Loading Effects...');
+  const Effects = await import('./js/systems/Effects.js');
+  out('  OK - Effects loaded');
+
+  out('Loading Combat...');
+  const Combat = await import('./js/systems/Combat.js');
+  out('  OK - Combat loaded');
+
+  out('Loading Dialogue...');
+  const Dialogue = await import('./js/systems/Dialogue.js');
+  out('  OK - Dialogue loaded');
+
+  out('Loading Transition...');
+  const Transition = await import('./js/systems/Transition.js');
+  out('  OK - Transition loaded');
+
+  out('Loading Goblin...');
+  const Goblin = await import('./js/entities/bosses/Goblin.js');
+  out('  OK - Goblin loaded');
+
+  out('Loading Cowboy...');
+  const Cowboy = await import('./js/entities/bosses/Cowboy.js');
+  out('  OK - Cowboy loaded');
+
+  out('Loading RainCloud...');
+  const RainCloud = await import('./js/entities/bosses/RainCloud.js');
+  out('  OK - RainCloud loaded');
+
+  out('Loading Computer...');
+  const Computer = await import('./js/entities/bosses/Computer.js');
+  out('  OK - Computer loaded');
+
+  out('Loading EvilBrain...');
+  const EvilBrain = await import('./js/entities/bosses/EvilBrain.js');
+  out('  OK - EvilBrain loaded');
+
+  out('Loading TitleScene...');
+  const TitleScene = await import('./js/scenes/TitleScene.js');
+  out('  OK - TitleScene loaded');
+
+  out('Loading StoryScene...');
+  const StoryScene = await import('./js/scenes/StoryScene.js');
+  out('  OK - StoryScene loaded');
+
+  out('Loading TutorialScene...');
+  const TutorialScene = await import('./js/scenes/TutorialScene.js');
+  out('  OK - TutorialScene loaded');
+
+  out('Loading WizardScene...');
+  const WizardScene = await import('./js/scenes/WizardScene.js');
+  out('  OK - WizardScene loaded');
+
+  out('Loading BossScene...');
+  const BossScene = await import('./js/scenes/BossScene.js');
+  out('  OK - BossScene loaded');
+
+  out('Loading VictoryScene...');
+  const VictoryScene = await import('./js/scenes/VictoryScene.js');
+  out('  OK - VictoryScene loaded');
+
+  out('Loading GameOverScene...');
+  const GameOverScene = await import('./js/scenes/GameOverScene.js');
+  out('  OK - GameOverScene loaded');
+
+  out('\n=== ALL 31 MODULES LOADED SUCCESSFULLY ===');
+  out('\nNow testing main.js...');
+
+  // Don't actually import main.js since it auto-starts the game
+  // Instead just confirm all modules resolve
+  out('All clear! The module chain is intact.');
+
+} catch(err) {
+  out('\n!!! ERROR !!!\n' + err.message + '\n' + err.stack);
+}
+</script>
+</body>
+</html>

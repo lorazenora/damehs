@@ -1,0 +1,101 @@
+/* === Reset === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === Body === */
+body {
+  background: #1A0A2E;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  cursor: default;
+}
+
+/* === Game Container === */
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  transform-origin: 0 0;
+}
+
+/* === Canvases === */
+#game-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800px;
+  height: 600px;
+}
+
+/* Layer z-ordering */
+#bg-canvas      { z-index: 0; }
+#particle-canvas { z-index: 1; }
+#entity-canvas  { z-index: 2; }
+#fx-canvas      { z-index: 3; }
+#ui-canvas      { z-index: 4; }
+
+/* === Loading Screen === */
+#loading-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #1A0A2E;
+  z-index: 100;
+}
+
+.loading-blob {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 35% 35%, #7DF9FF, #4A90D9, #2C5F8A);
+  border-radius: 50% 50% 50% 45%;
+  animation: blob-bounce 1s ease-in-out infinite;
+}
+
+.loading-text {
+  margin-top: 24px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: #7DF9FF;
+  letter-spacing: 4px;
+  animation: text-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes blob-bounce {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: translateY(-40px) scaleX(0.9) scaleY(1.1);
+  }
+  50% {
+    transform: translateY(0) scaleX(1.15) scaleY(0.85);
+  }
+  65% {
+    transform: translateY(-15px) scaleX(0.95) scaleY(1.05);
+  }
+  80% {
+    transform: translateY(0) scaleX(1.05) scaleY(0.95);
+  }
+}
+
+@keyframes text-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === Responsive Scaling === */
+@media screen and (max-width: 840px), screen and (max-height: 640px) {
+  #game-container {
+    transform: scale(var(--game-scale, 1));
+  }
+}

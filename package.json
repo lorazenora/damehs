@@ -1,0 +1,8 @@
+{
+  "name": "damehs",
+  "version": "1.0.0",
+  "description": "DAMEHS - An epic RPG about blobs saving their village",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.18.2" }
+}

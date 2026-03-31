@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAMEHS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="bg-canvas" width="800" height="600"></canvas>
+    <canvas id="particle-canvas" width="800" height="600"></canvas>
+    <canvas id="entity-canvas" width="800" height="600"></canvas>
+    <canvas id="fx-canvas" width="800" height="600"></canvas>
+    <canvas id="ui-canvas" width="800" height="600"></canvas>
+    <div id="loading-screen">
+      <div class="loading-blob"></div>
+      <p class="loading-text">LOADING...</p>
+    </div>
+  </div>
+  <script>
+    // Engine.js handles responsive scaling - no need for duplicate logic here
+
+    // Wait for custom fonts to load
+    document.fonts.ready.then(() => {
+      document.documentElement.classList.add('fonts-loaded');
+    }).catch(() => {});
+
+    // Debug: show loading state
+    console.log('[DAMEHS] HTML loaded, waiting for modules...');
+
+    // Lightweight dev live-reload for local iteration.
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+      const liveReload = new EventSource('/__livereload');
+      liveReload.onmessage = (event) => {
+        if (event.data === 'reload') {
+          location.reload();
+        }
+      };
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

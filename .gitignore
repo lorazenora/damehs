@@ -1,0 +1,6 @@
+node_modules/
+*.exe
+*.asar
+*.zip
+openwhispr-installed-app/
+openwhispr-main/
